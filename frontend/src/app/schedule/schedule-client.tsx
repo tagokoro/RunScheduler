@@ -54,17 +54,9 @@ export function ScheduleClient({
       id="main-content"
       className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8"
     >
-      <div className="space-y-2">
-        <p className="text-xs font-semibold tracking-widest text-ink-soft">
-          予定・記録
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          練習カレンダー
-        </h1>
-        <p className="text-sm leading-7 text-muted-foreground">
-          計画を見渡して、一日ずつ記録を積み重ねましょう。
-        </p>
-      </div>
+      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        練習カレンダー
+      </h1>
       <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
         <section aria-label="日付を選ぶ">
           <Card>
@@ -78,7 +70,7 @@ export function ScheduleClient({
                 onSelectDate={(date) => setSelectedDate(formatDateString(date))}
               />
               <p className="mt-4 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
-                日付を選ぶとメニューを確認できます。練習後は「実績を記録」から振り返りを残しましょう。
+                練習後は「実績を記録」から距離・時間・振り返りを保存できます。
               </p>
             </CardContent>
           </Card>

@@ -196,7 +196,7 @@ test(
       const publicHome = await fetch(`${base}/`, {
         headers: { Cookie: "session=logged-out" },
       });
-      assert.match(await publicHome.text(), /大会までの練習/);
+      assert.match(await publicHome.text(), /Googleでログインして始める/);
       const onboarding = await fetch(`${base}/`, {
         headers: { Cookie: "session=no-profile" },
       });

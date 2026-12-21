@@ -45,7 +45,7 @@ export function TrainingRecordCard({
         {isHighlighted && (
           <p className="mb-4 flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-secondary">
             <span className="size-1.5 rounded-full bg-secondary" />
-            TODAY’S TRAINING
+            今日の練習
           </p>
         )}
         <div className="flex items-start justify-between gap-3">

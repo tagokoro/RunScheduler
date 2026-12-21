@@ -20,14 +20,14 @@ export const PROFILE_STEPS: readonly ProfileStep[] = [
   {
     id: "race",
     label: "目標レース",
-    title: "目指す大会を教えてください",
+    title: "目標レース",
     description: "練習予定は、この大会の日付と目標タイムから逆算して作ります。",
     fields: ["target_race_type", "race_date", "target_time_seconds"],
   },
   {
     id: "body",
     label: "基本情報",
-    title: "あなたについて",
+    title: "基本情報",
     description: "年齢と体重は、練習の強度を決める参考にします。",
     fields: ["age", "weight"],
   },

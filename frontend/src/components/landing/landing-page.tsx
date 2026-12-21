@@ -28,7 +28,7 @@ const FEATURES: Array<{
     icon: Clock01Icon,
     title: "走れる曜日と時間に合わせる",
     description:
-      "曜日ごとに使える練習時間を登録。休養日も計画に含め、無理のない予定を組みます。",
+      "曜日ごとに使える練習時間を登録します。休みの曜日は練習を入れません。",
   },
   {
     icon: PencilEdit02Icon,
@@ -38,7 +38,7 @@ const FEATURES: Array<{
   },
   {
     icon: ChartHistogramIcon,
-    title: "統計で成長を確認",
+    title: "統計で振り返る",
     description:
       "走行距離・走行時間・実施回数を、日別・週別・月別のグラフで振り返れます。",
   },
@@ -55,21 +55,13 @@ const STEPS = [
     number: "02",
     title: "予定を提案・保存",
     description:
-      "曜日ごとの練習時間を設定し、大会までの予定を提案。内容を確認して、納得したら保存します。",
+      "曜日ごとの練習時間を設定し、大会までの予定を提案。内容を確認してから保存します。",
   },
   {
     number: "03",
     title: "走って記録",
-    description:
-      "練習後に距離・時間・振り返りを記録。統計で積み重ねを確かめながら、大会当日へ向かいます。",
+    description: "練習後に距離・時間・振り返りを記録します。",
   },
-];
-
-const FACTS = [
-  { value: "3", label: "目標レース（5km・ハーフ・フル）" },
-  { value: "7", label: "曜日ごとに練習時間を設定" },
-  { value: "9", label: "トレーニングの区分" },
-  { value: "3", label: "統計の集計単位（日・週・月）" },
 ];
 
 const MOCK_WEEK = [
@@ -163,23 +155,16 @@ function HeroSection() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
         <div className="space-y-8">
           <AuthErrorNotice />
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 shadow-sm">
-            <span className="size-2 animate-pulse rounded-full bg-success [animation-iteration-count:2] motion-reduce:animate-none" />
-            <span className="text-sm font-medium text-muted-foreground">
-              AIが大会までの練習予定を提案
-            </span>
-          </p>
-
           <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
-            あなた専用の
+            大会までの
             <br />
-            <span className="text-gradient">練習メニュー</span>を
+            <span className="text-gradient">練習予定</span>を、
             <br />
-            AIがつくる
+            AIが提案
           </h1>
 
           <p className="max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            年齢・体重・ベストタイム・目標タイム・大会日と、走れる曜日の時間を登録するだけ。大会当日までの練習予定をAIが提案します。
+            年齢・体重・ベストタイム・目標タイム・大会日と、曜日ごとの練習時間を登録すると、大会当日までの練習予定をAIが提案します。
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -263,35 +248,14 @@ function HowItWorksSection() {
   );
 }
 
-function FactsSection() {
-  return (
-    <section className="bg-gradient-to-r from-primary-dark to-ink-soft py-16">
-      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 sm:px-6 md:grid-cols-4">
-        {FACTS.map((fact) => (
-          <div
-            key={fact.label}
-            className="flex flex-col-reverse items-center text-center"
-          >
-            <dt className="text-sm text-white/85 sm:text-base">{fact.label}</dt>
-            <dd className="dashboard-number mb-2 text-4xl font-bold text-white sm:text-5xl">
-              {fact.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
 function CTASection() {
   return (
     <section className="bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <h2 className="mb-10 text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">
-          今日から、あなたの
+          目標レースを登録して、
           <br />
-          <span className="text-gradient">ベストラン</span>
-          を始めよう
+          <span className="text-gradient">練習予定</span>をつくる
         </h2>
         <div className="flex justify-center">
           <LoginButton
@@ -299,9 +263,6 @@ function CTASection() {
             className={CTA_CLASS}
           />
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Googleアカウントでログインできます
-        </p>
       </div>
     </section>
   );
@@ -314,9 +275,7 @@ function Footer() {
         <p className="text-2xl font-bold text-white" translate="no">
           RunAI
         </p>
-        <p className="mt-1 text-sm text-white/70">
-          大会までの練習を、毎日の記録へ。
-        </p>
+        <p className="mt-1 text-sm text-white/70">マラソンの練習予定と記録</p>
         <p className="mt-8 border-t border-white/10 pt-8 text-center text-sm text-white/60">
           &copy; 2026 RunAI
         </p>
@@ -332,7 +291,6 @@ export function LandingPage() {
         <HeroSection />
         <FeaturesSection />
         <HowItWorksSection />
-        <FactsSection />
         <CTASection />
       </main>
       <Footer />
