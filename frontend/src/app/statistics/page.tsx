@@ -1,8 +1,7 @@
-import { cookies } from "next/headers";
 import { LoginPrompt } from "@/components/auth/login-button";
 import { StatisticsClient } from "./statistics-client";
 import { listTrainingRecordStats } from "@/lib/api/training-records";
-import { getCurrentUser } from "@/lib/api/session";
+import { getRegisteredSession } from "@/lib/profile-session";
 import type { TrainingRecordStatsGroupBy } from "@/types/training-records";
 
 const GROUP_BY_VALUES: readonly TrainingRecordStatsGroupBy[] = [
@@ -21,8 +20,9 @@ export default async function StatisticsPage({
 }: {
   searchParams: Promise<{ group_by?: string | string[] }>;
 }) {
-  const cookieHeader = (await cookies()).toString();
-  if (!(await getCurrentUser(cookieHeader))) return <LoginPrompt />;
+  const session = await getRegisteredSession();
+  if (!session) return <LoginPrompt />;
+  const { cookieHeader } = session;
   const groupBy = parseGroupBy((await searchParams).group_by);
   const result = await listTrainingRecordStats(groupBy, cookieHeader);
   if (!result.statsResponse)

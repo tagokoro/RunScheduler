@@ -1,9 +1,8 @@
 import { isCalendarDate } from "@/lib/date";
-import { cookies } from "next/headers";
 import { LoginPrompt } from "@/components/auth/login-button";
 import { ScheduleClient } from "./schedule-client";
 import { listTrainingRecords } from "@/lib/api/training-records";
-import { getCurrentUser } from "@/lib/api/session";
+import { getRegisteredSession } from "@/lib/profile-session";
 
 export default async function SchedulePage({
   searchParams,
@@ -13,8 +12,9 @@ export default async function SchedulePage({
   const { date } = await searchParams;
   const initialDate =
     typeof date === "string" && isCalendarDate(date) ? date : undefined;
-  const cookieHeader = (await cookies()).toString();
-  if (!(await getCurrentUser(cookieHeader))) return <LoginPrompt />;
+  const session = await getRegisteredSession();
+  if (!session) return <LoginPrompt />;
+  const { cookieHeader } = session;
   const records = await listTrainingRecords(cookieHeader);
   return (
     <ScheduleClient

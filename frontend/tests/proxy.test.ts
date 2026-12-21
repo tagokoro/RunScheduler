@@ -176,6 +176,7 @@ test(
         /^https:\/\/accounts.google.com\//,
       );
       for (const path of [
+        "/",
         "/profile",
         "/profile/edit",
         "/schedule",
@@ -197,10 +198,38 @@ test(
         headers: { Cookie: "session=logged-out" },
       });
       assert.match(await publicHome.text(), /Googleでログインして始める/);
-      const onboarding = await fetch(`${base}/`, {
-        headers: { Cookie: "session=no-profile" },
+      const headers = { Cookie: "session=no-profile" };
+      for (const path of ["/", "/profile", "/schedule", "/statistics"]) {
+        const response = await fetch(base + path, {
+          headers,
+          redirect: "manual",
+        });
+        if (response.status === 307) {
+          assert.equal(response.headers.get("location"), "/profile/edit");
+        } else {
+          // Next can stream the redirect after sending the response headers.
+          assert.match(
+            await response.text(),
+            /NEXT_REDIRECT;replace;\/profile\/edit;307;/,
+          );
+        }
+      }
+      assert(
+        !seen.some(
+          ({ cookie, path }) =>
+            cookie === headers.Cookie && path.startsWith("/training_records"),
+        ),
+      );
+      const onboarding = await fetch(base + "/profile/edit?step=confirm", {
+        headers,
+        redirect: "manual",
       });
-      assert.match(await onboarding.text(), /まずは目標レースを登録/);
+      assert.equal(onboarding.status, 200);
+      const registration = await onboarding.text();
+      assert.match(registration, /目標・プロフィールの登録/);
+      assert.match(registration, /練習予定は、この大会の日付/);
+      assert.match(registration, /ログアウト/);
+      assert.doesNotMatch(registration, /キャンセル|href="\/schedule"/);
       const unavailable = await fetch(`${base}/schedule`, {
         headers: { Cookie: "session=unavailable" },
       });

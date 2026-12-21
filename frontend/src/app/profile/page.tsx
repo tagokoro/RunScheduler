@@ -1,26 +1,14 @@
 import { WEEKDAYS } from "@/types/training-records";
 import Link from "next/link";
 import { LoginPrompt } from "@/components/auth/login-button";
-import { getCurrentUser } from "@/lib/api/session";
+import { getRegisteredSession } from "@/lib/profile-session";
 import { formatDuration, RACE_LABELS } from "@/lib/profile-time";
-import { cookies } from "next/headers";
-import { getProfile } from "@/lib/api/profile";
 import { buttonVariants } from "@/components/ui/button";
 
 export default async function Page() {
-  const cookieHeader = (await cookies()).toString();
-  if (!(await getCurrentUser(cookieHeader))) return <LoginPrompt />;
-  const profile = await getProfile(cookieHeader);
-  if (!profile)
-    return (
-      <main id="main-content" className="mx-auto max-w-3xl space-y-4 p-6 py-10">
-        <h1 className="text-2xl font-semibold">練習の目標を登録しましょう</h1>
-        <p>レースと目標タイムを登録すると、予定を作成できます。</p>
-        <Link href="/profile/edit" className="text-ink-soft underline">
-          プロフィールを登録する
-        </Link>
-      </main>
-    );
+  const session = await getRegisteredSession();
+  if (!session) return <LoginPrompt />;
+  const { profile } = session;
 
   return (
     <main
