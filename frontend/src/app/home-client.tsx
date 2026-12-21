@@ -135,7 +135,7 @@ export function HomeClient({
           </p>
           <Link
             href="/profile/edit"
-            className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-white"
+            className="inline-flex min-h-11 items-center rounded-full bg-cta px-5 text-cta-foreground hover:bg-cta-hover"
           >
             目標・プロフィールを登録
           </Link>
@@ -146,7 +146,7 @@ export function HomeClient({
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
             今日も、自分のペースで。
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-muted-foreground">
             {formatJapaneseDate(today)}（{weekday(today)}）
           </p>
         </div>
@@ -173,7 +173,7 @@ export function HomeClient({
           />
           <Link
             href="/schedule"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-black/10 bg-white px-4 text-sm font-medium text-ink hover:bg-white/60"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-surface-subtle"
           >
             カレンダー <span aria-hidden="true">↗</span>
           </Link>
@@ -207,8 +207,8 @@ export function HomeClient({
             <div className="training-feature relative flex min-h-80 flex-col justify-between overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
               <RunningTrack className="absolute -right-24 -top-10 w-[440px] text-white/15" />
               <div className="relative space-y-4">
-                <p className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-citrus">
-                  <span className="size-1.5 rounded-full bg-citrus" />
+                <p className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-secondary">
+                  <span className="size-1.5 rounded-full bg-secondary" />
                   TODAY’S TRAINING
                 </p>
                 <h3 className="max-w-sm text-3xl font-semibold leading-relaxed tracking-tight">
@@ -233,12 +233,12 @@ export function HomeClient({
           )}
         </section>
         <section
-          className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-black/5 bg-citrus p-6 sm:p-8"
+          className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-primary/10 bg-primary-soft p-6 sm:p-8"
           aria-labelledby="race-heading"
         >
-          <RunningTrack className="absolute -right-36 -top-8 w-[390px] text-ink/15" />
+          <RunningTrack className="absolute -right-36 -top-8 w-[390px] text-primary/15" />
           <div className="relative">
-            <p className="text-xs font-semibold tracking-[0.16em] text-ink/60">
+            <p className="text-xs font-semibold tracking-[0.16em] text-ink-soft">
               NEXT FINISH LINE
             </p>
             <h2
@@ -273,7 +273,7 @@ export function HomeClient({
           </div>
           <Link
             href={raceDate ? "/profile" : "/profile/edit"}
-            className="relative mt-6 flex min-h-10 items-center justify-between border-t border-ink/15 pt-4 text-sm font-medium text-ink"
+            className="relative mt-6 flex min-h-10 items-center justify-between border-t border-primary/15 pt-4 text-sm font-medium text-ink"
           >
             {raceDate ? "目標・プロフィールを見る" : "目標レースを設定する"}
             <span aria-hidden="true">↗</span>
@@ -281,34 +281,34 @@ export function HomeClient({
         </section>
       </div>
       <section
-        className="grid grid-cols-2 gap-4 border-y border-black/10 py-5 sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-8"
+        className="grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-8"
         aria-label="直近7日間の記録"
       >
-        <div className="border-r border-black/10 pr-4">
-          <p className="text-xs text-slate-500">直近7日間の走行距離</p>
+        <div className="border-r border-border pr-4">
+          <p className="text-xs text-muted-foreground">直近7日間の走行距離</p>
           <p className="mt-2 text-ink">
             <span className="dashboard-number text-4xl font-semibold">
               {recentDistance.toFixed(1)}
             </span>
-            <span className="ml-2 text-sm text-slate-500">km</span>
+            <span className="ml-2 text-sm text-muted-foreground">km</span>
           </p>
         </div>
         <div>
-          <p className="text-xs text-slate-500">直近7日間の実施回数</p>
+          <p className="text-xs text-muted-foreground">直近7日間の実施回数</p>
           <p className="mt-2 text-ink">
             <span className="dashboard-number text-4xl font-semibold">
               {recentActivities.length}
             </span>
-            <span className="ml-2 text-sm text-slate-500">回</span>
+            <span className="ml-2 text-sm text-muted-foreground">回</span>
           </p>
         </div>
         <Link
           href="/statistics"
-          className="col-span-2 flex items-center justify-between gap-3 rounded-2xl bg-white/70 px-4 py-3 text-sm text-ink sm:col-span-1"
+          className="col-span-2 flex items-center justify-between gap-3 card-hover rounded-2xl border border-border bg-white px-4 py-3 text-sm text-ink hover:border-primary/40 sm:col-span-1"
         >
           <span>
             <span className="mb-1 block font-semibold">統計を見る</span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               距離・時間・回数から振り返る
             </span>
           </span>
@@ -320,7 +320,9 @@ export function HomeClient({
           <h2 id="week-heading" className="text-lg font-semibold text-ink">
             7日間の見通し
           </h2>
-          <span className="text-xs text-slate-500">休む日も、計画のうち。</span>
+          <span className="text-xs text-muted-foreground">
+            休む日も、計画のうち。
+          </span>
         </div>
         <ol className="grid grid-cols-7 gap-1.5 sm:gap-3">
           {nextSevenDays.map((date) => {
@@ -331,10 +333,10 @@ export function HomeClient({
                 <Link
                   href={`/schedule?date=${date}`}
                   aria-label={`${formatJapaneseDate(date)}、${record ? trainingTypeLabel(record.training_type) : "予定なし"}`}
-                  className={`week-tile flex h-full min-h-28 flex-col items-center rounded-2xl border px-1 py-3 text-center sm:min-h-32 sm:px-2 ${isToday ? "border-ink bg-ink text-white" : "border-black/5 bg-white text-ink hover:border-primary/40"}`}
+                  className={`week-tile card-hover flex h-full min-h-28 flex-col items-center rounded-2xl border px-1 py-3 text-center sm:min-h-32 sm:px-2 ${isToday ? "border-ink bg-ink text-white" : "border-border bg-white text-ink hover:border-primary/40"}`}
                 >
                   <span
-                    className={`text-[10px] sm:text-xs ${isToday ? "text-white/60" : "text-slate-500"}`}
+                    className={`text-[10px] sm:text-xs ${isToday ? "text-white/60" : "text-muted-foreground"}`}
                   >
                     {isToday ? "今日" : weekday(date)}
                   </span>
@@ -342,7 +344,7 @@ export function HomeClient({
                     {parseDateString(date).getDate()}
                   </span>
                   <span
-                    className={`mt-auto text-[10px] leading-5 sm:text-xs ${isToday ? "text-citrus" : record?.completed ? "text-emerald-700" : "text-slate-500"}`}
+                    className={`mt-auto text-[10px] leading-5 sm:text-xs ${isToday ? "text-secondary" : record?.completed ? "text-success-dark" : "text-muted-foreground"}`}
                   >
                     {record?.completed
                       ? "記録済み"
@@ -364,14 +366,14 @@ export function HomeClient({
       </section>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-slate-900">
+          <h2 className="text-xl font-semibold text-ink">
             {showAllRecords
               ? "すべての予定・実績"
               : upcoming.length
                 ? "これからの予定"
                 : "最近の記録"}
           </h2>
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-muted-foreground">
             {upcoming.length
               ? "直近の予定を確認して、無理のないペースで続けましょう。"
               : "走った距離や時間、感じたことを記録しましょう。"}
@@ -389,7 +391,7 @@ export function HomeClient({
       </div>
 
       {visibleRecords.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center text-sm text-neutral-500">
+        <div className="rounded-xl border border-dashed border-border bg-surface-subtle p-8 text-center text-sm text-muted-foreground">
           {trainingRecords.length
             ? "これからの予定はまだありません。大会までの計画を提案して、次の練習を決めましょう。"
             : "まだ練習予定がありません。普段の練習スケジュールを登録し、「大会までの予定を提案」から確認して保存しましょう。"}

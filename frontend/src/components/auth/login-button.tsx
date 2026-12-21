@@ -28,7 +28,7 @@ export function LoginButton() {
         {pending ? "ログインを開始しています…" : "Googleでログイン"}
       </Button>
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
@@ -41,8 +41,8 @@ export function LoginPrompt() {
     <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
       <section className="grid overflow-hidden rounded-[2rem] bg-ink lg:grid-cols-[1.5fr_1fr]">
         <div className="training-feature relative p-7 text-white sm:p-12">
-          <p className="mb-7 flex items-center gap-2 text-xs font-semibold tracking-[0.17em] text-citrus">
-            <span className="h-px w-5 bg-citrus" />
+          <p className="mb-7 flex items-center gap-2 text-xs font-semibold tracking-[0.17em] text-secondary">
+            <span className="h-px w-5 bg-secondary" />
             MAKE EVERY RUN YOURS
           </p>
           <h1 className="text-3xl font-semibold leading-relaxed tracking-tight sm:text-5xl sm:leading-snug">
@@ -57,10 +57,10 @@ export function LoginPrompt() {
             <LoginButton />
           </div>
         </div>
-        <div className="relative flex min-h-56 items-end overflow-hidden bg-citrus p-7 sm:p-10">
-          <RunningTrack className="absolute -right-16 -top-10 w-[420px] text-ink/25 lg:-right-24 lg:top-0 lg:w-[500px]" />
+        <div className="relative flex min-h-56 items-end overflow-hidden bg-primary-soft p-7 sm:p-10">
+          <RunningTrack className="absolute -right-16 -top-10 w-[420px] text-primary/20 lg:-right-24 lg:top-0 lg:w-[500px]" />
           <div className="relative">
-            <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-ink/60">
+            <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-ink-soft">
               YOUR PACE. YOUR RACE.
             </p>
             <p className="text-2xl font-semibold leading-relaxed text-ink">

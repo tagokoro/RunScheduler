@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { DM_Sans, Sora } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 
 import Header from "@/components/header/header";
 import { ToasterProvider } from "@/components/ui/toaster";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const dmSans = DM_Sans({
+const barlow = Barlow({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const sora = Sora({
+const barlowCondensed = Barlow_Condensed({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -30,7 +32,11 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={cn("h-full antialiased", dmSans.variable, sora.variable)}
+      className={cn(
+        "h-full antialiased",
+        barlow.variable,
+        barlowCondensed.variable,
+      )}
     >
       <body className="min-h-screen flex flex-col">
         <ToasterProvider>

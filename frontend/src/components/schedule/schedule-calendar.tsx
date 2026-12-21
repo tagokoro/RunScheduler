@@ -51,9 +51,9 @@ export function ScheduleCalendar({
       <DayPickerDayButton
         {...props}
         className={cn(
-          "flex h-16 w-full cursor-pointer flex-col items-start justify-start gap-1.5 rounded-xl border border-slate-100 bg-slate-50/60 p-1.5 text-left transition-colors hover:border-primary/20 hover:bg-primary/5 sm:h-24 sm:p-2",
+          "flex h-16 w-full cursor-pointer flex-col items-start justify-start gap-1.5 rounded-xl border border-border bg-surface-subtle p-1.5 text-left transition-colors hover:border-primary/20 hover:bg-primary/5 sm:h-24 sm:p-2",
           props.modifiers.selected &&
-            "border-primary/50 bg-[#fff1e8] ring-1 ring-primary/30",
+            "border-primary/50 bg-primary-soft ring-1 ring-primary/30",
           !props.modifiers.selected &&
             formatDateString(props.day.date) === todayDateString &&
             "border-primary/20",
@@ -69,9 +69,9 @@ export function ScheduleCalendar({
               className={cn(
                 "size-1.5 shrink-0 rounded-full sm:hidden",
                 record.completed
-                  ? "bg-emerald-500"
+                  ? "bg-success"
                   : record.training_type === "rest"
-                    ? "bg-slate-300"
+                    ? "bg-muted-foreground/40"
                     : "bg-primary",
               )}
             />
@@ -80,14 +80,16 @@ export function ScheduleCalendar({
             <span
               className={cn(
                 "hidden text-xs sm:inline",
-                record.completed ? "text-emerald-700" : "text-neutral-500",
+                record.completed
+                  ? "text-success-dark"
+                  : "text-muted-foreground",
               )}
             >
               {record.completed ? "完了" : "予定"}
             </span>
           ) : null}
         </div>
-        <span className="line-clamp-2 break-words text-[10px] leading-4 text-slate-600 sm:text-xs">
+        <span className="line-clamp-2 break-words text-[10px] leading-4 text-ink-soft sm:text-xs">
           {record && (
             <>
               <span className="hidden sm:inline">
@@ -142,7 +144,7 @@ export function ScheduleCalendar({
               className="size-4"
             />
           </Button>
-          <p className="min-w-28 text-center text-sm font-semibold text-slate-900">
+          <p className="min-w-28 text-center text-sm font-semibold text-ink">
             {getMonthTitle(month)}
           </p>
           <Button
@@ -209,7 +211,7 @@ export function ScheduleCalendar({
           ),
           weekdays: cn("grid grid-cols-7", defaultClassNames.weekdays),
           weekday: cn(
-            "py-2 text-center text-xs font-medium text-slate-400",
+            "py-2 text-center text-xs font-medium text-muted-foreground",
             defaultClassNames.weekday,
           ),
           week: cn(
@@ -218,7 +220,10 @@ export function ScheduleCalendar({
           ),
           day: cn("w-full", defaultClassNames.day),
           hidden: cn("invisible", defaultClassNames.hidden),
-          outside: cn("text-neutral-300 opacity-50", defaultClassNames.outside),
+          outside: cn(
+            "text-muted-foreground opacity-50",
+            defaultClassNames.outside,
+          ),
         }}
         components={{
           DayButton: ScheduleDayButton,

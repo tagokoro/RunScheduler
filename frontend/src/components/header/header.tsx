@@ -13,10 +13,10 @@ export default function Header() {
   const pathname = usePathname();
   const navClass = (href: string) =>
     cn(
-      "inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium transition-colors sm:px-3 hover:bg-black/5",
+      "inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium transition-colors sm:px-3 hover:bg-muted",
       (href === "/" ? pathname === href : pathname.startsWith(href))
         ? "bg-ink text-white hover:bg-ink-soft"
-        : "text-slate-600",
+        : "text-ink-soft",
     );
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export default function Header() {
     }
   }, []);
   return (
-    <header className="relative w-full border-b border-black/5 bg-background">
+    <header className="relative w-full border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Link
           href="/"
@@ -94,7 +94,7 @@ export default function Header() {
               <button
                 type="button"
                 disabled={loggingOut}
-                className="absolute right-4 top-3 min-h-10 cursor-pointer rounded-lg px-3 text-xs sm:static text-slate-500 hover:bg-black/5 hover:text-slate-900 disabled:opacity-60"
+                className="absolute right-4 top-3 min-h-10 cursor-pointer rounded-lg px-3 text-xs sm:static text-muted-foreground hover:bg-muted hover:text-ink disabled:opacity-60"
                 onClick={async () => {
                   setLoggingOut(true);
                   try {
@@ -122,7 +122,10 @@ export default function Header() {
         </nav>
       </div>
       {error && (
-        <p role="alert" className="bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="bg-destructive/10 p-3 text-sm text-destructive"
+        >
           {error}
         </p>
       )}

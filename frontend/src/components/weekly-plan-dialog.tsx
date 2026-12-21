@@ -123,18 +123,18 @@ export function WeeklyPlanDialog({
             </p>
             <Link
               href="/profile/edit?step=schedule"
-              className="text-primary underline"
+              className="text-ink-soft underline"
             >
               普段の練習スケジュールを設定する
             </Link>
           </div>
         )}
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-ink-soft">
           曜日設定を毎週繰り返し、大会前日までの練習と大会当日の予定を提案します。大会当日は普段の練習時間の上限の対象外です。大会日は今日から366日以内に設定してください。
         </p>
         {proposal && (
           <div className="space-y-3">
-            <p className="text-sm text-neutral-600">
+            <p className="text-sm text-ink-soft">
               参照した完了実績: {proposal.recent_activity_count}
               件。生成済み: {proposal.days.length}
               日分。提案の有効期限は生成開始から1時間です。既存の未実施予定は下記の内容へ置き換わります。
@@ -171,7 +171,7 @@ export function WeeklyPlanDialog({
                               : "新規"}
                         </span>
                       </div>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm text-ink-soft">
                         利用可能:{" "}
                         {day.available_minutes == null
                           ? "大会当日（練習時間の上限対象外）"
@@ -193,7 +193,7 @@ export function WeeklyPlanDialog({
                         </p>
                       )}
                       {day.record.notes && (
-                        <p className="text-sm text-neutral-600">
+                        <p className="text-sm text-ink-soft">
                           {day.record.notes}
                         </p>
                       )}
@@ -205,7 +205,7 @@ export function WeeklyPlanDialog({
           </div>
         )}
         {error && (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-destructive">
             {error}
           </p>
         )}

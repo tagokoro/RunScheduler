@@ -210,7 +210,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6 space-y-1">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-ink-soft">
           {initialProfile
             ? "目標・プロフィールの編集"
             : "目標・プロフィールの登録"}
@@ -224,11 +224,11 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
       </div>
       <form
         onSubmit={handleFormSubmit}
-        className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-7"
+        className="rounded-2xl border border-border bg-white p-5 sm:p-7"
         noValidate
       >
         <div className="mb-6 space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-primary">
+          <p className="text-xs font-semibold tracking-wider text-ink-soft">
             STEP {step + 1} / {PROFILE_STEPS.length}
           </p>
           <h1
@@ -238,7 +238,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
           >
             {currentStep.title}
           </h1>
-          <p className="text-sm text-gray-600">{currentStep.description}</p>
+          <p className="text-sm text-ink-soft">{currentStep.description}</p>
         </div>
 
         <fieldset disabled={isSubmitting} className="space-y-6">
@@ -251,7 +251,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
                 {RACE_OPTIONS.map((option) => (
                   <label
                     key={option.value}
-                    className="flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-xl border border-slate-200 px-2 py-3 text-center transition-colors motion-reduce:transition-none hover:bg-slate-50 has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
+                    className="flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-xl border border-border px-2 py-3 text-center transition-colors motion-reduce:transition-none hover:bg-surface-subtle has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
                   >
                     <input
                       type="radio"
@@ -262,14 +262,14 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
                       className="sr-only"
                     />
                     <span className="font-semibold">{option.label}</span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted-foreground">
                       {option.distance}
                     </span>
                   </label>
                 ))}
               </div>
               {errors.target_race_type?.message ? (
-                <p role="alert" className="text-sm text-red-700">
+                <p role="alert" className="text-sm text-destructive">
                   {errors.target_race_type.message}
                 </p>
               ) : null}
@@ -420,7 +420,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
                 ])}
               />
               <UnsetDaysNotice labels={unsetDays.map((day) => day.label)} />
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-soft">
                 練習予定は、保存後にホームの「大会までの予定を提案」から作成し、内容を確認して保存します。
               </p>
             </div>
@@ -428,12 +428,12 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
         </fieldset>
 
         {errors.root?.message && (
-          <p role="alert" className="mt-6 text-red-700">
+          <p role="alert" className="mt-6 text-destructive">
             {errors.root.message}
           </p>
         )}
 
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-slate-100 pt-5">
+        <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
           {step === 0 ? (
             <Link
               href={initialProfile ? "/profile" : "/"}
@@ -510,7 +510,7 @@ function StepIndicator({
                       ? "bg-primary"
                       : reachable
                         ? "bg-primary/30 group-hover:bg-primary/50"
-                        : "bg-slate-200",
+                        : "bg-muted",
                   )}
                 />
                 <span
@@ -519,8 +519,8 @@ function StepIndicator({
                     current
                       ? "font-semibold text-foreground"
                       : reachable
-                        ? "text-gray-600 group-hover:text-foreground"
-                        : "text-gray-400",
+                        ? "text-ink-soft group-hover:text-foreground"
+                        : "text-muted-foreground",
                   )}
                 >
                   {item.label}
@@ -552,7 +552,7 @@ type SummarySectionProps = {
 
 function SummarySection({ title, items, onEdit }: SummarySectionProps) {
   return (
-    <section className="rounded-xl border border-slate-200 p-4">
+    <section className="rounded-xl border border-border p-4">
       <div className="mb-3 flex items-center justify-between gap-4">
         <h2 className="font-semibold">{title}</h2>
         <button
@@ -567,7 +567,7 @@ function SummarySection({ title, items, onEdit }: SummarySectionProps) {
       <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
         {items.map(([label, value]) => (
           <div key={label} className="contents">
-            <dt className="text-gray-500">{label}</dt>
+            <dt className="text-muted-foreground">{label}</dt>
             <dd>{value}</dd>
           </div>
         ))}
@@ -609,13 +609,13 @@ function FormField({
         {...registration}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${registration.name}-error` : undefined}
-        className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+        className="min-h-11 w-full rounded-xl border border-border bg-white px-3 py-2"
       />
       {error ? (
         <p
           id={`${registration.name}-error`}
           role="alert"
-          className="text-sm text-red-700"
+          className="text-sm text-destructive"
         >
           {error}
         </p>

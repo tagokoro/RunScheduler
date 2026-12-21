@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f4ef;
-  --foreground: #172c35;
+  /* Sky blue base + orange CTA */
+  --background: #f0f9ff;
+  --foreground: #0c4a6e;
   --surface: #ffffff;
   --surface-subtle: #f8fafc;
-  --border: #e5e6df;
+  --border: #e0f2fe;
 
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
   --popover: #ffffff;
-  --popover-foreground: #1f2937;
-  --ring: #f5896c;
-  --primary: #c64321;
+  --popover-foreground: #0c4a6e;
+  --ring: #7dd3fc;
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --primary-soft: #e0f2fe;
   --primary-foreground: #ffffff;
+  --cta: #f97316;
+  --cta-hover: #ea580c;
+  --cta-foreground: #ffffff;
   --input: #ffffff;
-  --secondary: #eeeee6;
-  --secondary-foreground: #172c35;
+  --secondary: #38bdf8;
+  --secondary-foreground: #0c4a6e;
+  /* Fill color; use success-dark for text (contrast) */
+  --success: #10b981;
+  --success-dark: #047857;
+  --success-soft: #ecfdf5;
   --destructive: #b42336;
 }
 
@@ -33,10 +43,18 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-soft: var(--primary-soft);
   --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
   --color-input: var(--input);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-success: var(--success);
+  --color-success-dark: var(--success-dark);
+  --color-success-soft: var(--success-soft);
   --color-destructive: var(--destructive);
 
   --font-sans: var(--font-sans);
@@ -44,7 +62,8 @@
 }
 
 body {
-  background: var(--background);
+  background: #ffffff linear-gradient(to bottom, var(--background), #ffffff)
+    no-repeat;
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
 }
@@ -63,7 +82,7 @@ h6 {
 }
 
 ::selection {
-  background: #ffd2bd;
+  background: #bae6fd;
 }
 
 :where(a, button, input, select, summary):focus-visible {
@@ -78,23 +97,21 @@ select {
 }
 
 @theme inline {
-  --color-ink: #172c35;
-  --color-ink-soft: #29434d;
-  --color-tangerine: #ff794f;
-  --color-citrus: #e5efab;
+  --color-ink: #0c4a6e;
+  --color-ink-soft: #0369a1;
 }
 
 .dashboard-number {
   font-family: var(--font-heading), sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .training-feature {
   background-image: radial-gradient(
     ellipse at 95% 5%,
-    #315764 0,
+    #0369a1 0,
     transparent 62%
   );
 }
@@ -103,7 +120,12 @@ select {
   transition:
     transform 160ms ease,
     border-color 160ms ease,
-    background-color 160ms ease;
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.card-hover:hover {
+  box-shadow: 0 10px 24px -12px rgba(14, 165, 233, 0.45);
 }
 
 @media (prefers-reduced-motion: no-preference) {
