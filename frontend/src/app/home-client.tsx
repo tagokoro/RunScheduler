@@ -117,19 +117,24 @@ export function HomeClient({
       router.refresh();
       showToast("トレーニング記録を削除しました。", "success");
     } catch {
-      showToast("トレーニング記録の削除に失敗しました。");
+      showToast(
+        "トレーニング記録の削除に失敗しました。通信状況を確認して、もう一度お試しください。",
+      );
     } finally {
       setIsDeletingRecord(false);
     }
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:gap-9 sm:px-6 sm:py-9">
+    <main
+      id="main-content"
+      className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:gap-9 sm:px-6 sm:py-9"
+    >
       {!hasProfile && (
         <section className="space-y-3 rounded-xl border border-primary/20 bg-primary/5 p-6">
-          <h2 className="text-xl font-semibold">
+          <p className="text-xl font-semibold">
             まずは目標レースを登録しましょう
-          </h2>
+          </p>
           <p>
             プロフィール登録 → 練習予定の作成 → 実績の記録の順で始められます。
           </p>
@@ -211,11 +216,11 @@ export function HomeClient({
                   <span className="size-1.5 rounded-full bg-secondary" />
                   TODAY’S TRAINING
                 </p>
-                <h3 className="max-w-sm text-3xl font-semibold leading-relaxed tracking-tight">
+                <h2 className="max-w-sm text-3xl font-semibold leading-relaxed tracking-tight">
                   次の一歩を、
                   <br />
                   ここから。
-                </h3>
+                </h2>
                 <p className="max-w-xs text-sm leading-7 text-white/65">
                   今日のトレーニングはまだ登録されていません。走れる曜日をもとに、大会までの道のりを作りましょう。
                 </p>
@@ -418,8 +423,8 @@ export function HomeClient({
             <DialogTitle>このトレーニングを削除しますか？</DialogTitle>
             <DialogDescription>
               {selectedRecordForDelete
-                ? `${selectedRecordForDelete.date} の ${selectedRecordForDelete.training_type} を削除します。`
-                : "削除対象を確認しています。"}
+                ? `${formatJapaneseDate(selectedRecordForDelete.date)}の${trainingTypeLabel(selectedRecordForDelete.training_type)}を削除します。この操作は取り消せません。`
+                : "削除対象を確認しています…"}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -433,7 +438,7 @@ export function HomeClient({
               onClick={handleDeleteRecord}
               disabled={isDeletingRecord || selectedRecordForDelete === null}
             >
-              {isDeletingRecord ? "削除中..." : "削除する"}
+              {isDeletingRecord ? "削除中…" : "削除する"}
             </Button>
           </DialogFooter>
         </DialogContent>

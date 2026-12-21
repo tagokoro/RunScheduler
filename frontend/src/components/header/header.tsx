@@ -20,13 +20,19 @@ export default function Header() {
   const [loggingOut, setLoggingOut] = useState(false);
   return (
     <header className="relative w-full border-b border-border bg-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-md"
+      >
+        本文へスキップ
+      </a>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-ink"
         >
-          <Image src="/icon.png" alt="" width={32} height={32} />
-          RunAI
+          <Image src="/icon.png" alt="" width={32} height={32} priority />
+          <span translate="no">RunAI</span>
         </Link>
         <nav
           aria-label="メインナビゲーション"

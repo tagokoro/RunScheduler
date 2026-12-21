@@ -133,7 +133,11 @@ function AppMockup() {
                 <p className="font-semibold text-ink">テンポ走 10km</p>
               </div>
               <span className="flex size-12 items-center justify-center rounded-full bg-cta text-white">
-                <HugeiconsIcon icon={PlayCircleIcon} className="size-6" />
+                <HugeiconsIcon
+                  icon={PlayCircleIcon}
+                  className="size-6"
+                  aria-hidden="true"
+                />
               </span>
             </div>
           </div>
@@ -160,7 +164,7 @@ function HeroSection() {
         <div className="space-y-8">
           <AuthErrorNotice />
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 shadow-sm">
-            <span className="size-2 animate-pulse rounded-full bg-success motion-reduce:animate-none" />
+            <span className="size-2 animate-pulse rounded-full bg-success [animation-iteration-count:2] motion-reduce:animate-none" />
             <span className="text-sm font-medium text-muted-foreground">
               AIが大会までの練習予定を提案
             </span>
@@ -207,12 +211,13 @@ function FeaturesSection() {
         <SectionHeading title="RunAIでできること" />
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature) => (
-            <li
-              key={feature.title}
-              className="card-hover rounded-2xl bg-background p-6 transition-shadow"
-            >
+            <li key={feature.title} className="rounded-2xl bg-background p-6">
               <span className="mb-4 flex size-14 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white">
-                <HugeiconsIcon icon={feature.icon} className="size-7" />
+                <HugeiconsIcon
+                  icon={feature.icon}
+                  className="size-7"
+                  aria-hidden="true"
+                />
               </span>
               <h3 className="mb-2 text-xl font-semibold text-ink">
                 {feature.title}
@@ -306,7 +311,9 @@ function Footer() {
   return (
     <footer className="bg-ink py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-2xl font-bold text-white">RunAI</p>
+        <p className="text-2xl font-bold text-white" translate="no">
+          RunAI
+        </p>
         <p className="mt-1 text-sm text-white/70">
           大会までの練習を、毎日の記録へ。
         </p>
@@ -321,7 +328,7 @@ function Footer() {
 export function LandingPage() {
   return (
     <>
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection />
         <FeaturesSection />
         <HowItWorksSection />

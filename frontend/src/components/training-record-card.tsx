@@ -49,7 +49,7 @@ export function TrainingRecordCard({
           </p>
         )}
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0 break-words">
             {isHighlighted ? (
               <>
                 <CardTitle className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -124,7 +124,9 @@ export function TrainingRecordCard({
                     : "text-ink",
                 )}
               >
-                {record.distance_km === null ? "—" : `${record.distance_km} km`}
+                {record.distance_km === null
+                  ? "—"
+                  : `${record.distance_km}\u00a0km`}
               </dd>
             </div>
             <div>
@@ -146,7 +148,7 @@ export function TrainingRecordCard({
               >
                 {record.duration_minutes === null
                   ? "—"
-                  : `${record.duration_minutes} 分`}
+                  : `${record.duration_minutes}\u00a0分`}
               </dd>
             </div>
             <div>

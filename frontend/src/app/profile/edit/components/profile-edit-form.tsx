@@ -94,6 +94,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
   const [schedule, setSchedule] = useState<WeeklyAvailability>(
     initialProfile?.weekly_availability ?? {},
   );
+  const [scheduleDirty, setScheduleDirty] = useState(false);
   const [step, setStep] = useState(initialStep);
   // 新規登録では到達済みのステップまで、編集では全ステップへ移動できる
   const [reachedStep, setReachedStep] = useState(
@@ -114,12 +115,21 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
     getValues,
     setError,
     clearErrors,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm<ProfileFormValues>({
     defaultValues,
   });
   const raceType = useWatch({ control, name: "target_race_type" });
   const currentStep = PROFILE_STEPS[step];
+  const hasUnsavedChanges = (isDirty || scheduleDirty) && !isSubmitting;
+
+  // Warn on reload/close while edits are unsaved.
+  useEffect(() => {
+    if (!hasUnsavedChanges) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [hasUnsavedChanges]);
 
   useEffect(() => {
     reset({
@@ -208,7 +218,10 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
   const values = step === LAST_STEP ? getValues() : null;
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8"
+    >
       <div className="mb-6 space-y-1">
         <p className="text-sm text-ink-soft">
           {initialProfile
@@ -290,10 +303,10 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
             <FormField
               label="目標タイム（時:分:秒）"
               type="text"
-              placeholder={
+              placeholder={`例: ${
                 RACE_OPTIONS.find((option) => option.value === raceType)
                   ?.placeholder ?? "4:30:00"
-              }
+              }`}
               registration={register("target_time_seconds", {
                 required: "目標タイムを入力してください。",
                 validate: (value) =>
@@ -309,7 +322,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
               label="年齢"
               type="number"
               inputMode="numeric"
-              placeholder="30"
+              placeholder="例: 30"
               registration={register("age", {
                 required: "年齢を入力してください。",
                 max: {
@@ -331,7 +344,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
               type="number"
               inputMode="decimal"
               step="0.1"
-              placeholder="60.0"
+              placeholder="例: 60.0"
               registration={register("weight", {
                 required: "体重を入力してください。",
                 max: {
@@ -351,7 +364,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
             <FormField
               label="5km ベスト（時:分:秒）"
               type="text"
-              placeholder="0:25:00"
+              placeholder="例: 0:25:00"
               registration={register("best_5k_seconds", bestTimeRules)}
               error={errors.best_5k_seconds?.message}
             />
@@ -359,7 +372,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
             <FormField
               label="ハーフ ベスト（時:分:秒）"
               type="text"
-              placeholder="2:00:00"
+              placeholder="例: 2:00:00"
               registration={register("best_half_seconds", bestTimeRules)}
               error={errors.best_half_seconds?.message}
             />
@@ -367,14 +380,20 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
             <FormField
               label="フル ベスト（時:分:秒）"
               type="text"
-              placeholder="4:00:00"
+              placeholder="例: 4:00:00"
               registration={register("best_full_seconds", bestTimeRules)}
               error={errors.best_full_seconds?.message}
             />
           </div>
 
           <div hidden={currentStep.id !== "schedule"} className="space-y-4">
-            <WeeklyScheduleFields value={schedule} onChange={setSchedule} />
+            <WeeklyScheduleFields
+              value={schedule}
+              onChange={(next) => {
+                setSchedule(next);
+                setScheduleDirty(true);
+              }}
+            />
             <UnsetDaysNotice labels={unsetDays.map((day) => day.label)} />
           </div>
 
@@ -461,7 +480,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
                 ? "次へ（空欄でもOK）"
                 : "次へ"
               : isSubmitting
-                ? "保存中..."
+                ? "保存中…"
                 : "この内容で保存"}
           </button>
         </div>
@@ -606,6 +625,8 @@ function FormField({
         inputMode={inputMode}
         step={step}
         placeholder={placeholder}
+        autoComplete="off"
+        spellCheck={false}
         {...registration}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${registration.name}-error` : undefined}

@@ -12,11 +12,14 @@ export const parseDateString = (dateString: string) => {
   return new Date(year, month - 1, day);
 };
 
-export const formatJapaneseDate = (dateString: string) => {
-  const date = parseDateString(dateString);
+const japaneseDateFormat = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
-};
+export const formatJapaneseDate = (dateString: string) =>
+  japaneseDateFormat.format(parseDateString(dateString));
 
 export const formatCalendarDateString = (date: Date) =>
   formatDateString(date).replaceAll("-", "");

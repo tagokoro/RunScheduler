@@ -42,8 +42,14 @@ export async function updateProfile(
       ),
     };
   } catch {
-    return { error: "プロフィールの更新に失敗しました。" };
+    return {
+      error:
+        "プロフィールの更新に失敗しました。通信状況を確認して、もう一度保存してください。",
+    };
   }
 
-  return { error: "プロフィールの更新に失敗しました。" };
+  return {
+    error:
+      "プロフィールの更新に失敗しました。通信状況を確認して、もう一度保存してください。",
+  };
 }
