@@ -192,7 +192,8 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
 
     if (!result.error) {
       showToast("プロフィールを保存しました。", "success");
-      router.push(initialProfile ? "/profile" : "/");
+      if (initialProfile) router.push("/profile");
+      else router.replace("/");
       router.refresh();
       return;
     }
@@ -453,14 +454,15 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
         )}
 
         <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
-          {step === 0 ? (
+          {step === 0 && initialProfile && (
             <Link
-              href={initialProfile ? "/profile" : "/"}
+              href="/profile"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               キャンセル
             </Link>
-          ) : (
+          )}
+          {step > 0 && (
             <button
               type="button"
               onClick={() => goTo(step - 1)}
@@ -473,7 +475,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={buttonVariants({ size: "lg" })}
+            className={buttonVariants({ size: "lg", className: "ml-auto" })}
           >
             {step < LAST_STEP
               ? "次へ"

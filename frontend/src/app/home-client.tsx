@@ -33,12 +33,10 @@ import { WeeklyPlanDialog } from "@/components/weekly-plan-dialog";
 
 export function HomeClient({
   initialRecords,
-  hasProfile,
   scheduleConfigured,
   raceDate,
 }: {
   initialRecords: TrainingRecord[];
-  hasProfile: boolean;
   scheduleConfigured: boolean;
   raceDate: string | null;
 }) {
@@ -130,22 +128,6 @@ export function HomeClient({
       id="main-content"
       className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:gap-9 sm:px-6 sm:py-9"
     >
-      {!hasProfile && (
-        <section className="space-y-3 rounded-xl border border-primary/20 bg-primary/5 p-6">
-          <p className="text-xl font-semibold">
-            まずは目標レースを登録しましょう
-          </p>
-          <p>
-            プロフィール登録 → 練習予定の作成 → 実績の記録の順で始められます。
-          </p>
-          <Link
-            href="/profile/edit"
-            className="inline-flex min-h-11 items-center rounded-full bg-cta px-5 text-cta-foreground hover:bg-cta-hover"
-          >
-            目標・プロフィールを登録
-          </Link>
-        </section>
-      )}
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -160,7 +142,7 @@ export function HomeClient({
           className="flex scroll-mt-5 flex-wrap items-center gap-2"
         >
           <WeeklyPlanDialog
-            configured={hasProfile && scheduleConfigured}
+            configured={scheduleConfigured}
             raceDate={raceDate}
             onSaved={(saved, startDate, endDate) => {
               setTrainingRecords((current) =>

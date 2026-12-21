@@ -7,7 +7,16 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { logout } from "@/lib/api/session";
 
-export default function Header() {
+const brandClass =
+  "flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-ink";
+const brand = (
+  <>
+    <Image src="/icon.png" alt="" width={32} height={32} priority />
+    <span translate="no">RunAI</span>
+  </>
+);
+
+export default function Header({ registered }: { registered: boolean }) {
   const pathname = usePathname();
   const navClass = (href: string) =>
     cn(
@@ -27,49 +36,55 @@ export default function Header() {
         本文へスキップ
       </a>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-ink"
-        >
-          <Image src="/icon.png" alt="" width={32} height={32} priority />
-          <span translate="no">RunAI</span>
-        </Link>
+        {registered ? (
+          <Link href="/" className={brandClass}>
+            {brand}
+          </Link>
+        ) : (
+          <div className={brandClass}>{brand}</div>
+        )}
         <nav
           aria-label="メインナビゲーション"
           className="flex w-full flex-wrap items-center gap-1 text-sm sm:w-auto"
         >
-          <Link
-            href="/"
-            aria-current={pathname === "/" ? "page" : undefined}
-            className={navClass("/")}
-          >
-            ホーム
-          </Link>
-          <Link
-            href="/schedule"
-            aria-current={pathname === "/schedule" ? "page" : undefined}
-            className={navClass("/schedule")}
-          >
-            予定・記録
-          </Link>
-          <Link
-            href="/statistics"
-            aria-current={
-              pathname.startsWith("/statistics") ? "page" : undefined
-            }
-            className={navClass("/statistics")}
-          >
-            統計
-          </Link>
-          <Link
-            href="/profile"
-            aria-label="目標・プロフィール"
-            aria-current={pathname.startsWith("/profile") ? "page" : undefined}
-            className={navClass("/profile")}
-          >
-            <span className="sm:hidden">目標設定</span>
-            <span className="hidden sm:inline">目標・プロフィール</span>
-          </Link>
+          {registered && (
+            <>
+              <Link
+                href="/"
+                aria-current={pathname === "/" ? "page" : undefined}
+                className={navClass("/")}
+              >
+                ホーム
+              </Link>
+              <Link
+                href="/schedule"
+                aria-current={pathname === "/schedule" ? "page" : undefined}
+                className={navClass("/schedule")}
+              >
+                予定・記録
+              </Link>
+              <Link
+                href="/statistics"
+                aria-current={
+                  pathname.startsWith("/statistics") ? "page" : undefined
+                }
+                className={navClass("/statistics")}
+              >
+                統計
+              </Link>
+              <Link
+                href="/profile"
+                aria-label="目標・プロフィール"
+                aria-current={
+                  pathname.startsWith("/profile") ? "page" : undefined
+                }
+                className={navClass("/profile")}
+              >
+                <span className="sm:hidden">目標設定</span>
+                <span className="hidden sm:inline">目標・プロフィール</span>
+              </Link>
+            </>
+          )}
           <button
             type="button"
             disabled={loggingOut}
