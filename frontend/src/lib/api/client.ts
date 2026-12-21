@@ -25,6 +25,9 @@ export async function apiErrorMessage(response: Response, fallback: string) {
 
 export function apiUrl(path: string): string {
   const base =
+    (typeof window === "undefined"
+      ? process.env.API_INTERNAL_BASE_URL
+      : undefined) ??
     process.env.NEXT_PUBLIC_API_BASE_URL ??
     (process.env.NODE_ENV === "production"
       ? "https://runplan.tagokoro.dev/api"
