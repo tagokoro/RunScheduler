@@ -92,7 +92,7 @@ export function HomeClient({
     setTrainingRecords((current) =>
       current.map((record) => (record.id === updated.id ? updated : record)),
     );
-    showToast("実績を保存しました。統計から振り返れます。", "success");
+    showToast("実績を保存しました。", "success");
   };
 
   const handleDeleteRecord = async () => {
@@ -149,7 +149,7 @@ export function HomeClient({
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-            今日も、自分のペースで。
+            ホーム
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {formatJapaneseDate(today)}（{weekday(today)}）
@@ -214,15 +214,13 @@ export function HomeClient({
               <div className="relative space-y-4">
                 <p className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-secondary">
                   <span className="size-1.5 rounded-full bg-secondary" />
-                  TODAY’S TRAINING
+                  今日の練習
                 </p>
                 <h2 className="max-w-sm text-3xl font-semibold leading-relaxed tracking-tight">
-                  次の一歩を、
-                  <br />
-                  ここから。
+                  今日の予定はありません
                 </h2>
                 <p className="max-w-xs text-sm leading-7 text-white/65">
-                  今日のトレーニングはまだ登録されていません。走れる曜日をもとに、大会までの道のりを作りましょう。
+                  練習時間を設定すると、大会までの予定を提案できます。
                 </p>
               </div>
               <Link
@@ -243,13 +241,7 @@ export function HomeClient({
         >
           <RunningTrack className="absolute -right-36 -top-8 w-[390px] text-primary/15" />
           <div className="relative">
-            <p className="text-xs font-semibold tracking-[0.16em] text-ink-soft">
-              NEXT FINISH LINE
-            </p>
-            <h2
-              id="race-heading"
-              className="mt-3 text-base font-semibold text-ink"
-            >
+            <h2 id="race-heading" className="text-base font-semibold text-ink">
               目標レースまで
             </h2>
             {daysToRace !== null && daysToRace >= 0 ? (
@@ -262,7 +254,7 @@ export function HomeClient({
                 </p>
                 <p className="text-sm text-ink/70">
                   {daysToRace === 0
-                    ? "いよいよ、大会当日です。"
+                    ? "今日が大会当日です。"
                     : raceDate
                       ? formatJapaneseDate(raceDate)
                       : ""}
@@ -271,8 +263,8 @@ export function HomeClient({
             ) : (
               <p className="my-6 text-xl font-semibold leading-relaxed text-ink">
                 {raceDate
-                  ? "次の目標を、決めよう。"
-                  : "あなたの目標が、計画のスタート。"}
+                  ? "大会日を過ぎています。次の目標レースを登録してください。"
+                  : "目標レースが未登録です。"}
               </p>
             )}
           </div>
@@ -325,9 +317,6 @@ export function HomeClient({
           <h2 id="week-heading" className="text-lg font-semibold text-ink">
             7日間の見通し
           </h2>
-          <span className="text-xs text-muted-foreground">
-            休む日も、計画のうち。
-          </span>
         </div>
         <ol className="grid grid-cols-7 gap-1.5 sm:gap-3">
           {nextSevenDays.map((date) => {
@@ -378,11 +367,6 @@ export function HomeClient({
                 ? "これからの予定"
                 : "最近の記録"}
           </h2>
-          <p className="text-sm text-muted-foreground">
-            {upcoming.length
-              ? "直近の予定を確認して、無理のないペースで続けましょう。"
-              : "走った距離や時間、感じたことを記録しましょう。"}
-          </p>
         </div>
         {upcoming.length > 0 && otherRecords.length > upcoming.length && (
           <Button

@@ -81,6 +81,8 @@ h5,
 h6 {
   font-family: var(--font-heading), sans-serif;
   text-wrap: balance;
+  /* Break Japanese at phrase boundaries instead of mid-word */
+  word-break: auto-phrase;
 }
 
 ::selection {

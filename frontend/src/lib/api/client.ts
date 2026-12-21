@@ -53,7 +53,10 @@ export async function getCsrfToken(signal?: AbortSignal): Promise<string> {
     cache: "no-store",
     signal,
   });
-  if (!response.ok) throw new Error("CSRFトークンの取得に失敗しました。");
+  if (!response.ok)
+    throw new Error(
+      "通信に失敗しました。ページを再読み込みして、もう一度お試しください。",
+    );
   const data: unknown = await response.json();
   if (
     typeof data !== "object" ||
@@ -61,7 +64,9 @@ export async function getCsrfToken(signal?: AbortSignal): Promise<string> {
     !("csrf_token" in data) ||
     typeof data.csrf_token !== "string"
   ) {
-    throw new Error("CSRFトークンが不正です。");
+    throw new Error(
+      "通信に失敗しました。ページを再読み込みして、もう一度お試しください。",
+    );
   }
   return data.csrf_token;
 }

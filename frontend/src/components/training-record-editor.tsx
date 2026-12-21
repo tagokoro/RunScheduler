@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { updateTrainingRecord } from "@/lib/api/training-records";
-import { trainingToday } from "@/lib/date";
+import { formatJapaneseDate, trainingToday } from "@/lib/date";
 import type { TrainingRecord } from "@/types/training-records";
 
 type Props = {
@@ -87,7 +87,7 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
         className="max-h-[90dvh] overflow-y-auto"
       >
         <DialogHeader>
-          <DialogTitle>{record.date} の実績</DialogTitle>
+          <DialogTitle>{formatJapaneseDate(record.date)}の実績</DialogTitle>
           <DialogDescription>
             予定の距離・時間を初期表示しています。実際に走った内容に直して保存してください。予定は変更されません。
           </DialogDescription>

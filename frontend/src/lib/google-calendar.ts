@@ -1,5 +1,6 @@
 import type { TrainingRecord } from "@/types/training-records";
 import { addDaysToDateString, formatCalendarDateString } from "@/lib/date";
+import { trainingTypeLabel } from "@/lib/training";
 
 const GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render";
 
@@ -14,7 +15,7 @@ const formatValue = (value: number | string | null) => {
 export const buildGoogleCalendarUrl = (record: TrainingRecord) => {
   const startDate = addDaysToDateString(record.date, 0);
   const endDate = addDaysToDateString(record.date, 1);
-  const title = `トレーニング: ${record.training_type}`;
+  const title = trainingTypeLabel(record.training_type);
   const details = [
     record.description,
     "",

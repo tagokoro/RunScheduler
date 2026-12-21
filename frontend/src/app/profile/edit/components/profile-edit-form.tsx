@@ -476,9 +476,7 @@ export function ProfileEditForm({ initialProfile, initialStep }: Props) {
             className={buttonVariants({ size: "lg" })}
           >
             {step < LAST_STEP
-              ? currentStep.id === "best"
-                ? "次へ（空欄でもOK）"
-                : "次へ"
+              ? "次へ"
               : isSubmitting
                 ? "保存中…"
                 : "この内容で保存"}
