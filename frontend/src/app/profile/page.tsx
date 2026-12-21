@@ -16,7 +16,7 @@ export default async function Page() {
       <main className="mx-auto max-w-3xl space-y-4 p-6 py-10">
         <h1 className="text-2xl font-semibold">練習の目標を登録しましょう</h1>
         <p>レースと目標タイムを登録すると、予定を作成できます。</p>
-        <Link href="/profile/edit" className="text-primary underline">
+        <Link href="/profile/edit" className="text-ink-soft underline">
           プロフィールを登録する
         </Link>
       </main>
@@ -31,44 +31,44 @@ export default async function Page() {
         </Link>
       </div>
 
-      <Link href="/" className="inline-block text-primary underline">
+      <Link href="/" className="inline-block text-ink-soft underline">
         練習予定の作成・記録へ進む
       </Link>
-      <dl className="grid gap-x-8 gap-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:grid-cols-2">
+      <dl className="grid gap-x-8 gap-y-5 rounded-2xl border border-border bg-white p-6 sm:grid-cols-2">
         <div>
-          <dt className="text-sm text-gray-500">年齢</dt>
+          <dt className="text-sm text-muted-foreground">年齢</dt>
           <dd>{profile.age ?? "-"}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">体重</dt>
+          <dt className="text-sm text-muted-foreground">体重</dt>
           <dd>{profile.weight ?? "-"} kg</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">5km ベスト</dt>
+          <dt className="text-sm text-muted-foreground">5km ベスト</dt>
           <dd>{formatDuration(profile.best_5k_seconds)}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">ハーフ ベスト</dt>
+          <dt className="text-sm text-muted-foreground">ハーフ ベスト</dt>
           <dd>{formatDuration(profile.best_half_seconds)}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">フル ベスト</dt>
+          <dt className="text-sm text-muted-foreground">フル ベスト</dt>
           <dd>{formatDuration(profile.best_full_seconds)}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">目標レース</dt>
+          <dt className="text-sm text-muted-foreground">目標レース</dt>
           <dd>{RACE_LABELS[profile.target_race_type]}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">目標タイム</dt>
+          <dt className="text-sm text-muted-foreground">目標タイム</dt>
           <dd>{formatDuration(profile.target_time_seconds)}</dd>
         </div>
         <div>
-          <dt className="text-sm text-gray-500">レース日</dt>
+          <dt className="text-sm text-muted-foreground">レース日</dt>
           <dd>{profile.race_date}</dd>
         </div>
       </dl>
-      <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6">
+      <section className="space-y-4 rounded-2xl border border-border bg-white p-6">
         <h2 className="text-xl font-semibold">普段の練習スケジュール</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {WEEKDAYS.map((day) => {
@@ -76,10 +76,10 @@ export default async function Page() {
             return (
               <div
                 key={day.id}
-                className="space-y-1 rounded-xl bg-slate-50 p-4"
+                className="space-y-1 rounded-xl bg-surface-subtle p-4"
               >
-                <dt className="text-xs text-slate-500">{day.label}</dt>
-                <dd className="text-sm font-semibold text-slate-800">
+                <dt className="text-xs text-muted-foreground">{day.label}</dt>
+                <dd className="text-sm font-semibold text-ink">
                   {minutes == null
                     ? "未設定"
                     : minutes === 0

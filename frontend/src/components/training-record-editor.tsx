@@ -154,7 +154,7 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
             />
           </div>
           {error && (
-            <p role="alert" className="text-red-700">
+            <p role="alert" className="text-destructive">
               {error}
             </p>
           )}

@@ -32,7 +32,7 @@ export function WeeklyScheduleFields({
             <div className="flex flex-wrap items-center gap-2">
               <select
                 id={`weekly-${day.id}`}
-                className="min-h-11 rounded-xl border border-slate-200 bg-white px-3"
+                className="min-h-11 rounded-xl border border-border bg-white px-3"
                 value={
                   custom ? "custom" : minutes == null ? "" : String(minutes)
                 }
@@ -69,7 +69,7 @@ export function WeeklyScheduleFields({
                     min={1}
                     max={1440}
                     step={1}
-                    className="min-h-11 w-24 rounded-xl border border-slate-200 bg-white px-3"
+                    className="min-h-11 w-24 rounded-xl border border-border bg-white px-3"
                     value={minutes ?? ""}
                     onChange={(e) =>
                       onChange({
