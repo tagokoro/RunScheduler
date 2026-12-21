@@ -45,7 +45,7 @@ export function TrainingRecordCarousel({
         <p
           role="status"
           aria-atomic="true"
-          className="text-xs tabular-nums text-slate-500"
+          className="text-xs tabular-nums text-muted-foreground"
         >
           {page.start + 1}
           {page.end > page.start + 1 ? `–${page.end}` : ""} / {records.length}件

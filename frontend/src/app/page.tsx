@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { LoginPrompt } from "@/components/auth/login-button";
+import { LandingPage } from "@/components/landing/landing-page";
 import { getCurrentUser } from "@/lib/api/session";
 import { getProfile } from "@/lib/api/profile";
 import { listTrainingRecords } from "@/lib/api/training-records";
@@ -9,7 +9,7 @@ import { HomeClient } from "./home-client";
 export default async function Home() {
   const cookieHeader = (await cookies()).toString();
   const user = await getCurrentUser(cookieHeader);
-  if (!user) return <LoginPrompt />;
+  if (!user) return <LandingPage />;
   const [profile, records] = await Promise.all([
     getProfile(cookieHeader),
     listTrainingRecords(cookieHeader),

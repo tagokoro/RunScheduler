@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { updateTrainingRecord } from "@/lib/api/training-records";
-import { trainingToday } from "@/lib/date";
+import { formatJapaneseDate, trainingToday } from "@/lib/date";
 import type { TrainingRecord } from "@/types/training-records";
 
 type Props = {
@@ -43,7 +43,10 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
         feedback: feedback.trim(),
       });
       if (!result.trainingRecord) {
-        setError(result.error ?? "実績を保存できませんでした。");
+        setError(
+          result.error ??
+            "実績を保存できませんでした。通信状況を確認して、もう一度お試しください。",
+        );
         return;
       }
       onSaved(result.trainingRecord);
@@ -84,7 +87,7 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
         className="max-h-[90dvh] overflow-y-auto"
       >
         <DialogHeader>
-          <DialogTitle>{record.date} の実績</DialogTitle>
+          <DialogTitle>{formatJapaneseDate(record.date)}の実績</DialogTitle>
           <DialogDescription>
             予定の距離・時間を初期表示しています。実際に走った内容に直して保存してください。予定は変更されません。
           </DialogDescription>
@@ -105,6 +108,9 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
             </label>
             <input
               id={`distance-${record.id}`}
+              name="actual_distance_km"
+              inputMode="decimal"
+              autoComplete="off"
               type="number"
               min="0"
               max="999.99"
@@ -125,6 +131,9 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
             </label>
             <input
               id={`duration-${record.id}`}
+              name="actual_duration_minutes"
+              inputMode="numeric"
+              autoComplete="off"
               type="number"
               min="1"
               max="1440"
@@ -145,16 +154,18 @@ export function TrainingRecordEditor({ record, onSaved }: Props) {
             </label>
             <textarea
               id={`feedback-${record.id}`}
+              name="feedback"
+              autoComplete="off"
               maxLength={2000}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
               disabled={pending}
               className="min-h-24 w-full rounded-lg border p-3"
-              placeholder="体の調子、きつさ、次回意識したいことなど"
+              placeholder="例: 体の調子、きつさ、次回意識したいことなど…"
             />
           </div>
           {error && (
-            <p role="alert" className="text-red-700">
+            <p role="alert" className="text-destructive">
               {error}
             </p>
           )}

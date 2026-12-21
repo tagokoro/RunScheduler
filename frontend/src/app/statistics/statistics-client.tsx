@@ -50,21 +50,21 @@ const GROUP_BY_OPTIONS: Array<{
 const distanceChartConfig = {
   total_distance_km: {
     label: "走行距離",
-    color: "#2563eb",
+    color: "var(--primary)",
   },
 } satisfies ChartConfig;
 
 const durationChartConfig = {
   total_duration_minutes: {
     label: "走行時間",
-    color: "#0d9488",
+    color: "#0c4a6e",
   },
 } satisfies ChartConfig;
 
 const trainingCountChartConfig = {
   training_count: {
     label: "実施回数",
-    color: "#6366f1",
+    color: "var(--primary)",
   },
 } satisfies ChartConfig;
 
@@ -81,14 +81,14 @@ const getNumericValue = (value: ValueType | undefined) => {
 };
 
 const formatDistance = (value: ValueType | undefined) =>
-  `${getNumericValue(value).toFixed(1)} km`;
+  `${getNumericValue(value).toFixed(1)}\u00a0km`;
 
 const formatDuration = (value: ValueType | undefined) =>
-  `${getNumericValue(value)} 分`;
+  `${getNumericValue(value)}\u00a0分`;
 
-const formatSummaryDistance = (value: number) => `${value.toFixed(1)} km`;
+const formatSummaryDistance = (value: number) => `${value.toFixed(1)}\u00a0km`;
 
-const formatSummaryDuration = (value: number) => `${value} 分`;
+const formatSummaryDuration = (value: number) => `${value}\u00a0分`;
 
 const summarizeStats = (stats: TrainingRecordStat[]) =>
   stats.reduce(
@@ -127,6 +127,8 @@ export function StatisticsClient({
 
       if (result.statsResponse) {
         setStatsResponse(result.statsResponse);
+        // Keep the selected unit in the URL so reloads and shared links match.
+        window.history.replaceState(null, "", `?group_by=${groupBy}`);
       } else {
         setError(
           result.error ?? "統計を取得できませんでした。再試行してください。",
@@ -142,16 +144,17 @@ export function StatisticsClient({
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+    <main
+      id="main-content"
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8"
+    >
       <section className="space-y-3">
         <div>
-          <h1 className="text-2xl font-semibold text-neutral-900">
-            練習の統計
-          </h1>
+          <h1 className="text-2xl font-semibold text-ink">練習の統計</h1>
         </div>
 
         {error && (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-destructive">
             {error}
           </p>
         )}
@@ -163,6 +166,7 @@ export function StatisticsClient({
               variant={
                 option.value === statsResponse.group_by ? "default" : "outline"
               }
+              aria-pressed={option.value === statsResponse.group_by}
               onClick={() => handleChangeGroupBy(option.value)}
               disabled={isLoading}
             >
@@ -177,7 +181,7 @@ export function StatisticsClient({
           <p>
             まだ練習の実績がありません。練習後に距離・時間を記録すると、ここで振り返れます。
           </p>
-          <Link href="/schedule" className="text-blue-700 underline">
+          <Link href="/schedule" className="text-ink-soft underline">
             カレンダーから実績を記録する
           </Link>
         </section>
@@ -203,7 +207,7 @@ export function StatisticsClient({
           <CardHeader>
             <CardDescription>実施回数</CardDescription>
             <CardTitle className="text-2xl tabular-nums">
-              {summary.totalTrainingCount} 回
+              {summary.totalTrainingCount}&nbsp;回
             </CardTitle>
           </CardHeader>
         </Card>
@@ -219,7 +223,7 @@ export function StatisticsClient({
               <CardContent>
                 <ChartContainer config={distanceChartConfig}>
                   <BarChart data={statsResponse.stats}>
-                    <CartesianGrid vertical={false} stroke="#f5f5f5" />
+                    <CartesianGrid vertical={false} stroke="var(--border)" />
                     <XAxis dataKey="period" tickLine={false} axisLine={false} />
                     <YAxis tickLine={false} axisLine={false} />
                     <ChartTooltip
@@ -244,7 +248,7 @@ export function StatisticsClient({
               <CardContent>
                 <ChartContainer config={durationChartConfig}>
                   <LineChart data={statsResponse.stats}>
-                    <CartesianGrid vertical={false} stroke="#f5f5f5" />
+                    <CartesianGrid vertical={false} stroke="var(--border)" />
                     <XAxis dataKey="period" tickLine={false} axisLine={false} />
                     <YAxis tickLine={false} axisLine={false} />
                     <ChartTooltip
@@ -276,7 +280,7 @@ export function StatisticsClient({
                   className="h-[240px]"
                 >
                   <BarChart data={statsResponse.stats}>
-                    <CartesianGrid vertical={false} stroke="#f5f5f5" />
+                    <CartesianGrid vertical={false} stroke="var(--border)" />
                     <XAxis dataKey="period" tickLine={false} axisLine={false} />
                     <YAxis
                       tickLine={false}

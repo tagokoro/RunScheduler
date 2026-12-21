@@ -1,51 +1,38 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
-import { getCurrentUser, logout } from "@/lib/api/session";
-import { LoginButton } from "@/components/auth/login-button";
-import type { CurrentUser } from "@/types/session";
+import { useState } from "react";
+import { logout } from "@/lib/api/session";
 
 export default function Header() {
   const pathname = usePathname();
   const navClass = (href: string) =>
     cn(
-      "inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-sky-50",
+      "inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium transition-colors sm:px-3 hover:bg-muted",
       (href === "/" ? pathname === href : pathname.startsWith(href))
-        ? "bg-[#0ea5e9] text-white hover:bg-[#0284c7]"
-        : "text-[#0c4a6e]",
+        ? "bg-ink text-white hover:bg-ink-soft"
+        : "text-ink-soft",
     );
-  const [user, setUser] = useState<CurrentUser | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
-  useEffect(() => {
-    void getCurrentUser()
-      .then(setUser)
-      .catch(() =>
-        setError(
-          "ログイン状態を確認できません。ページを再読み込みしてください。",
-        ),
-      )
-      .finally(() => setLoading(false));
-    if (new URLSearchParams(window.location.search).has("auth_error")) {
-      Promise.resolve().then(() =>
-        setError(
-          "Googleログインを完了できませんでした。もう一度ログインしてください。",
-        ),
-      );
-    }
-  }, []);
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#f0f9ff]/90 px-4 py-3 backdrop-blur-lg sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#e0f2fe] bg-white/90 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(14,165,233,0.3)] sm:rounded-full sm:px-6">
+    <header className="relative w-full border-b border-border bg-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-md"
+      >
+        本文へスキップ
+      </a>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Link
           href="/"
-          className="text-2xl font-bold tracking-tight text-[#0ea5e9]"
+          className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-ink"
         >
-          RunAI
+          <Image src="/icon.png" alt="" width={32} height={32} priority />
+          <span translate="no">RunAI</span>
         </Link>
         <nav
           aria-label="メインナビゲーション"
@@ -74,53 +61,46 @@ export default function Header() {
           >
             統計
           </Link>
-          {loading ? (
-            <span role="status">確認中…</span>
-          ) : user ? (
-            <>
-              <Link
-                href="/profile"
-                aria-label="目標・プロフィール"
-                aria-current={
-                  pathname.startsWith("/profile") ? "page" : undefined
+          <Link
+            href="/profile"
+            aria-label="目標・プロフィール"
+            aria-current={pathname.startsWith("/profile") ? "page" : undefined}
+            className={navClass("/profile")}
+          >
+            <span className="sm:hidden">目標設定</span>
+            <span className="hidden sm:inline">目標・プロフィール</span>
+          </Link>
+          <button
+            type="button"
+            disabled={loggingOut}
+            className="absolute right-4 top-3 min-h-10 cursor-pointer rounded-lg px-3 text-xs sm:static text-muted-foreground hover:bg-muted hover:text-ink disabled:opacity-60"
+            onClick={async () => {
+              setLoggingOut(true);
+              try {
+                if (await logout()) {
+                  window.location.replace("/");
+                  return;
                 }
-                className={navClass("/profile")}
-              >
-                <span className="sm:hidden">目標設定</span>
-                <span className="hidden sm:inline">目標・プロフィール</span>
-              </Link>
-              <button
-                type="button"
-                disabled={loggingOut}
-                className="absolute right-6 top-6 min-h-10 cursor-pointer rounded-full px-3 text-xs text-slate-500 hover:bg-sky-50 hover:text-[#0c4a6e] disabled:opacity-60 sm:static"
-                onClick={async () => {
-                  setLoggingOut(true);
-                  try {
-                    if (await logout()) {
-                      window.location.replace("/");
-                      return;
-                    }
-                    setError(
-                      "ログアウトできませんでした。もう一度お試しください。",
-                    );
-                  } catch {
-                    setError(
-                      "ログアウトできませんでした。通信状況を確認してください。",
-                    );
-                  }
-                  setLoggingOut(false);
-                }}
-              >
-                {loggingOut ? "ログアウト中…" : "ログアウト"}
-              </button>
-            </>
-          ) : (
-            <LoginButton />
-          )}
+                setError(
+                  "ログアウトできませんでした。もう一度お試しください。",
+                );
+              } catch {
+                setError(
+                  "ログアウトできませんでした。通信状況を確認してください。",
+                );
+              }
+              setLoggingOut(false);
+            }}
+          >
+            {loggingOut ? "ログアウト中…" : "ログアウト"}
+          </button>
         </nav>
       </div>
       {error && (
-        <p role="alert" className="bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="bg-destructive/10 p-3 text-sm text-destructive"
+        >
           {error}
         </p>
       )}

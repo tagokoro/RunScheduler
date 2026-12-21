@@ -33,7 +33,7 @@ export function TrainingRecordCard({
         "overflow-hidden",
         isHighlighted
           ? "training-feature relative h-full rounded-3xl border-0 bg-ink text-white shadow-[0_12px_32px_-20px_#0c4a6e]"
-          : "border-t-[3px] border-t-[#d4dcc2]",
+          : undefined,
       )}
     >
       {isHighlighted && (
@@ -43,13 +43,13 @@ export function TrainingRecordCard({
         className={cn("relative", isHighlighted && "p-6 pb-4 sm:p-8 sm:pb-4")}
       >
         {isHighlighted && (
-          <p className="mb-4 flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-citrus">
-            <span className="size-1.5 rounded-full bg-citrus" />
-            TODAY’S TRAINING
+          <p className="mb-4 flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-secondary">
+            <span className="size-1.5 rounded-full bg-secondary" />
+            今日の練習
           </p>
         )}
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0 break-words">
             {isHighlighted ? (
               <>
                 <CardTitle className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -71,11 +71,9 @@ export function TrainingRecordCard({
           <Badge
             variant={isHighlighted ? "accent" : "default"}
             className={
-              isHighlighted
-                ? "bg-citrus text-ink"
-                : record.completed
-                  ? "bg-emerald-50 text-emerald-700"
-                  : undefined
+              !isHighlighted && record.completed
+                ? "bg-success-soft text-success-dark"
+                : undefined
             }
           >
             {record.training_type === "rest"
@@ -89,15 +87,13 @@ export function TrainingRecordCard({
       <CardContent
         className={cn(
           "relative space-y-4 text-sm",
-          isHighlighted
-            ? "px-6 pb-6 text-white sm:px-8 sm:pb-8"
-            : "text-slate-700",
+          isHighlighted ? "px-6 pb-6 text-white sm:px-8 sm:pb-8" : "text-ink",
         )}
       >
         <p
           className={cn(
             "whitespace-pre-wrap break-words leading-7",
-            isHighlighted ? "max-w-md text-white/75" : "text-slate-700",
+            isHighlighted ? "max-w-md text-white/75" : "text-ink",
           )}
         >
           {record.description}
@@ -108,14 +104,14 @@ export function TrainingRecordCard({
               "grid grid-cols-3 gap-2 rounded-2xl",
               isHighlighted
                 ? "border-y border-white/15 py-5"
-                : "bg-slate-50 p-3",
+                : "bg-surface-subtle p-3",
             )}
           >
             <div>
               <dt
                 className={cn(
                   "text-xs",
-                  isHighlighted ? "text-white/55" : "text-slate-500",
+                  isHighlighted ? "text-white/55" : "text-muted-foreground",
                 )}
               >
                 予定の距離
@@ -125,17 +121,19 @@ export function TrainingRecordCard({
                   "mt-2 font-semibold tabular-nums",
                   isHighlighted
                     ? "text-2xl tracking-tight text-white sm:text-3xl"
-                    : "text-slate-900",
+                    : "text-ink",
                 )}
               >
-                {record.distance_km === null ? "—" : `${record.distance_km} km`}
+                {record.distance_km === null
+                  ? "—"
+                  : `${record.distance_km}\u00a0km`}
               </dd>
             </div>
             <div>
               <dt
                 className={cn(
                   "text-xs",
-                  isHighlighted ? "text-white/55" : "text-slate-500",
+                  isHighlighted ? "text-white/55" : "text-muted-foreground",
                 )}
               >
                 予定の時間
@@ -145,19 +143,19 @@ export function TrainingRecordCard({
                   "mt-2 font-semibold tabular-nums",
                   isHighlighted
                     ? "text-2xl tracking-tight text-white sm:text-3xl"
-                    : "text-slate-900",
+                    : "text-ink",
                 )}
               >
                 {record.duration_minutes === null
                   ? "—"
-                  : `${record.duration_minutes} 分`}
+                  : `${record.duration_minutes}\u00a0分`}
               </dd>
             </div>
             <div>
               <dt
                 className={cn(
                   "text-xs",
-                  isHighlighted ? "text-white/55" : "text-slate-500",
+                  isHighlighted ? "text-white/55" : "text-muted-foreground",
                 )}
               >
                 ペース
@@ -165,7 +163,7 @@ export function TrainingRecordCard({
               <dd
                 className={cn(
                   "mt-2 break-words font-semibold tabular-nums",
-                  isHighlighted ? "text-white" : "text-slate-900",
+                  isHighlighted ? "text-white" : "text-ink",
                 )}
               >
                 {record.pace || "—"}
@@ -178,8 +176,8 @@ export function TrainingRecordCard({
             className={cn(
               "whitespace-pre-wrap break-words border-l-2 pl-3 text-xs leading-6",
               isHighlighted
-                ? "border-citrus/50 text-white/60"
-                : "border-slate-200 text-slate-500",
+                ? "border-secondary/50 text-white/60"
+                : "border-border text-muted-foreground",
             )}
           >
             {record.notes}
@@ -190,8 +188,8 @@ export function TrainingRecordCard({
             className={cn(
               "space-y-2 rounded-xl border p-3",
               isHighlighted
-                ? "border-white/10 bg-white/5 text-citrus"
-                : "border-emerald-100 bg-emerald-50/60 text-emerald-900",
+                ? "border-white/10 bg-white/5 text-secondary"
+                : "border-success/20 bg-success-soft text-success-dark",
             )}
           >
             <p className="font-medium">
@@ -216,7 +214,7 @@ export function TrainingRecordCard({
           <div
             className={cn(
               "flex flex-wrap justify-end gap-2 border-t pt-4",
-              isHighlighted ? "border-white/15" : "border-slate-100",
+              isHighlighted ? "border-white/15" : "border-border",
             )}
           >
             {footer}

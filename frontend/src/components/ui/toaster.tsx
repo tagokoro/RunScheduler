@@ -94,11 +94,10 @@ function ToastCard({
     <div
       className={`pointer-events-auto rounded border px-4 py-3 text-sm shadow ${
         toast.variant === "error"
-          ? "border-red-200 bg-red-50 text-red-700"
-          : "border-green-200 bg-green-50 text-green-700"
+          ? "border-destructive/20 bg-destructive/10 text-destructive"
+          : "border-success/20 bg-success-soft text-success-dark"
       }`}
-      role="alert"
-      aria-live="polite"
+      role={toast.variant === "error" ? "alert" : "status"}
     >
       {toast.message}
     </div>

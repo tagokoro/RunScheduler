@@ -50,18 +50,13 @@ export function ScheduleClient({
   );
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold tracking-widest text-primary">
-          予定・記録
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-          練習カレンダー
-        </h1>
-        <p className="text-sm leading-7 text-slate-500">
-          計画を見渡して、一日ずつ記録を積み重ねましょう。
-        </p>
-      </div>
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8"
+    >
+      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        練習カレンダー
+      </h1>
       <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
         <section aria-label="日付を選ぶ">
           <Card>
@@ -74,8 +69,8 @@ export function ScheduleClient({
                 onMonthChange={setVisibleMonth}
                 onSelectDate={(date) => setSelectedDate(formatDateString(date))}
               />
-              <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-6 text-slate-500">
-                日付を選ぶとメニューを確認できます。練習後は「実績を記録」から振り返りを残しましょう。
+              <p className="mt-4 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
+                練習後は「実績を記録」から距離・時間・振り返りを保存できます。
               </p>
             </CardContent>
           </Card>
@@ -85,11 +80,11 @@ export function ScheduleClient({
           aria-label="選択した日の練習"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-ink">
               {formatJapaneseDate(selectedDate)}
             </h2>
             {selectedDate === todayDateString && (
-              <span className="rounded-full bg-citrus px-2.5 py-1 text-xs font-medium text-primary">
+              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-ink-soft">
                 今日
               </span>
             )}
@@ -118,7 +113,7 @@ export function ScheduleClient({
                 rel="noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "w-full text-slate-600",
+                  "w-full text-ink-soft",
                 )}
               >
                 Google カレンダーに追加 <span aria-hidden="true">↗</span>
@@ -129,13 +124,13 @@ export function ScheduleClient({
               <CardHeader>
                 <CardTitle>この日はまだ予定がありません</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4 text-sm leading-7 text-slate-500">
+              <CardContent className="space-y-4 text-sm leading-7 text-muted-foreground">
                 <p>
                   普段の練習スケジュールをもとに、大会までの計画を作成できます。
                 </p>
                 <Link
                   href="/"
-                  className="inline-flex min-h-10 items-center font-medium text-primary hover:underline"
+                  className="inline-flex min-h-10 items-center font-medium text-ink-soft hover:underline"
                 >
                   ホームで練習予定を作成する →
                 </Link>

@@ -90,11 +90,11 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "rounded-lg border border-neutral-200 bg-white px-3 py-2 shadow-sm",
+        "rounded-lg border border-border bg-white px-3 py-2 shadow-sm",
         className,
       )}
     >
-      <p className="mb-2 text-sm font-medium text-neutral-900">{label}</p>
+      <p className="mb-2 text-sm font-medium text-ink">{label}</p>
       <div className="space-y-1.5">
         {payload.map((item, index) => {
           const key = String(item.dataKey);
@@ -112,11 +112,11 @@ function ChartTooltipContent({
                   className="size-2 rounded-full"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="text-sm text-neutral-600">
+                <span className="text-sm text-ink-soft">
                   {itemConfig?.label ?? key}
                 </span>
               </div>
-              <span className="text-sm font-medium text-neutral-900">
+              <span className="text-sm font-medium text-ink">
                 {formattedValue}
               </span>
             </div>
