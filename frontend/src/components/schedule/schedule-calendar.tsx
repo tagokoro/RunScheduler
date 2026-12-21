@@ -60,7 +60,7 @@ export function ScheduleCalendar({
         )}
       >
         <div className="flex w-full items-center justify-between">
-          <span className="text-sm font-medium">
+          <span className="text-sm font-medium tabular-nums">
             {props.day.date.getDate()}
           </span>
           {record && (
@@ -142,6 +142,7 @@ export function ScheduleCalendar({
               icon={ArrowLeftIcon}
               strokeWidth={2}
               className="size-4"
+              aria-hidden="true"
             />
           </Button>
           <p className="min-w-28 text-center text-sm font-semibold text-ink">
@@ -162,6 +163,7 @@ export function ScheduleCalendar({
               icon={ArrowRightIcon}
               strokeWidth={2}
               className="size-4"
+              aria-hidden="true"
             />
           </Button>
         </div>

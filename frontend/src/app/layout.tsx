@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { cookies } from "next/headers";
 
@@ -19,6 +19,10 @@ const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#f0f9ff",
+};
 
 export const metadata: Metadata = {
   title: "RunAI | マラソンの練習管理",

@@ -70,6 +70,7 @@ body {
 
 html {
   font-family: var(--font-sans), sans-serif;
+  color-scheme: light;
 }
 
 h1,
@@ -79,20 +80,26 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading), sans-serif;
+  text-wrap: balance;
 }
 
 ::selection {
   background: #bae6fd;
 }
 
-:where(a, button, input, select, summary):focus-visible {
+:where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
+a,
 button,
+input,
+label,
+select,
 summary,
-select {
+textarea {
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -120,8 +127,7 @@ select {
   transition:
     transform 160ms ease,
     border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+    background-color 160ms ease;
 }
 
 .card-hover:hover {
@@ -169,10 +175,10 @@ select {
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 4s ease-in-out 1;
   }
 
   .animate-pulse-glow {
-    animation: pulse-glow 2.4s ease-in-out infinite;
+    animation: pulse-glow 2.4s ease-in-out 2;
   }
 }

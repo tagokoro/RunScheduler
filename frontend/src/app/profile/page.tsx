@@ -13,7 +13,7 @@ export default async function Page() {
   const profile = await getProfile(cookieHeader);
   if (!profile)
     return (
-      <main className="mx-auto max-w-3xl space-y-4 p-6 py-10">
+      <main id="main-content" className="mx-auto max-w-3xl space-y-4 p-6 py-10">
         <h1 className="text-2xl font-semibold">練習の目標を登録しましょう</h1>
         <p>レースと目標タイムを登録すると、予定を作成できます。</p>
         <Link href="/profile/edit" className="text-ink-soft underline">
@@ -23,7 +23,10 @@ export default async function Page() {
     );
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8"
+    >
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">プロフィール</h1>
         <Link href="/profile/edit" className={buttonVariants({ size: "sm" })}>

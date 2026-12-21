@@ -60,7 +60,10 @@ export function AuthErrorNotice() {
 
 export function LoginPrompt() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10"
+    >
       <section className="grid overflow-hidden rounded-[2rem] bg-ink lg:grid-cols-[1.5fr_1fr]">
         <div className="training-feature relative p-7 text-white sm:p-12">
           <p className="mb-7 flex items-center gap-2 text-xs font-semibold tracking-[0.17em] text-secondary">

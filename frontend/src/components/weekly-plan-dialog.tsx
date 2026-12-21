@@ -56,7 +56,9 @@ export function WeeklyPlanDialog({
     } catch (error) {
       if (controller.signal.aborted) return;
       setError(
-        error instanceof Error ? error.message : "提案を取得できませんでした。",
+        error instanceof Error
+          ? error.message
+          : "提案を取得できませんでした。通信状況を確認して、もう一度お試しください。",
       );
     } finally {
       generation.current = null;

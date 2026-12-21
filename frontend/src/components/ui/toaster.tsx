@@ -97,8 +97,7 @@ function ToastCard({
           ? "border-destructive/20 bg-destructive/10 text-destructive"
           : "border-success/20 bg-success-soft text-success-dark"
       }`}
-      role="alert"
-      aria-live="polite"
+      role={toast.variant === "error" ? "alert" : "status"}
     >
       {toast.message}
     </div>
