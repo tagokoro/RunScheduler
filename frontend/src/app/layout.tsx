@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { cookies } from "next/headers";
 
 import Header from "@/components/header/header";
 import { ToasterProvider } from "@/components/ui/toaster";
+import { getCurrentUser } from "@/lib/api/session";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -24,11 +26,21 @@ export const metadata: Metadata = {
     "目標レースに向けた練習予定を作成し、走行実績と振り返りを記録するランニング練習管理アプリ。",
 };
 
-export default function RootLayout({
+// The header is for signed-in users only; the landing page has its own CTAs.
+async function getHeaderUser() {
+  try {
+    return await getCurrentUser((await cookies()).toString());
+  } catch {
+    return null;
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getHeaderUser();
   return (
     <html
       lang="ja"
@@ -40,7 +52,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col">
         <ToasterProvider>
-          <Header />
+          {user && <Header />}
           {children}
         </ToasterProvider>
       </body>

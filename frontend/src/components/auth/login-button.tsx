@@ -1,17 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { RunningTrack } from "@/components/running-track";
 import { Button } from "@/components/ui/button";
 import { loginWithGoogle } from "@/lib/api/session";
 
-export function LoginButton() {
+export function LoginButton({
+  label = "Googleでログイン",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
     <div className="space-y-3">
       <Button
         disabled={pending}
+        className={className}
         onClick={async () => {
           setPending(true);
           setError(null);
@@ -25,7 +33,7 @@ export function LoginButton() {
           }
         }}
       >
-        {pending ? "ログインを開始しています…" : "Googleでログイン"}
+        {pending ? "ログインを開始しています…" : label}
       </Button>
       {error && (
         <p role="alert" className="text-sm text-destructive">
@@ -33,6 +41,20 @@ export function LoginButton() {
         </p>
       )}
     </div>
+  );
+}
+
+/** Shown when the Google OAuth callback redirects back with `?auth_error`. */
+export function AuthErrorNotice() {
+  const searchParams = useSearchParams();
+  if (!searchParams.has("auth_error")) return null;
+  return (
+    <p
+      role="alert"
+      className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive"
+    >
+      Googleログインを完了できませんでした。もう一度ログインしてください。
+    </p>
   );
 }
 
