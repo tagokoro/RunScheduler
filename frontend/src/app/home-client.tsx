@@ -221,7 +221,7 @@ export function HomeClient({
                 </p>
               </div>
               <Link
-                href="/profile/edit#weekly-schedule"
+                href="/profile/edit?step=schedule"
                 className="relative mt-5 inline-flex min-h-10 w-fit items-center gap-6 border-b border-white/30 text-sm text-white"
               >
                 {scheduleConfigured

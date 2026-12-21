@@ -14,13 +14,8 @@ export function WeeklyScheduleFields({
 }) {
   const [customDays, setCustomDays] = useState<Weekday[]>([]);
   return (
-    <fieldset className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
-      <legend className="px-2 text-lg font-semibold">
-        普段の練習スケジュール
-      </legend>
-      <p className="text-sm text-neutral-600">
-        曜日ごとに確保できる時間の上限を設定します。すべて使い切る必要はありません。未設定と休みは別です。
-      </p>
+    <fieldset className="space-y-3">
+      <legend className="sr-only">普段の練習スケジュール</legend>
       {WEEKDAYS.map((day) => {
         const minutes = value[day.id];
         const custom =

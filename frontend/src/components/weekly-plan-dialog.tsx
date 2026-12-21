@@ -122,7 +122,7 @@ export function WeeklyPlanDialog({
               提案を作成するには、目標・プロフィールと7曜日すべての練習時間の設定が必要です。練習しない曜日は「休み」を選んでください。
             </p>
             <Link
-              href="/profile/edit#weekly-schedule"
+              href="/profile/edit?step=schedule"
               className="text-primary underline"
             >
               普段の練習スケジュールを設定する
