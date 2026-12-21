@@ -32,7 +32,7 @@ export function TrainingRecordCard({
       className={cn(
         "overflow-hidden",
         isHighlighted
-          ? "training-feature relative h-full rounded-3xl border-0 bg-ink text-white shadow-[0_12px_32px_-20px_#172c35]"
+          ? "training-feature relative h-full rounded-3xl border-0 bg-ink text-white shadow-[0_12px_32px_-20px_#0c4a6e]"
           : "border-t-[3px] border-t-[#d4dcc2]",
       )}
     >

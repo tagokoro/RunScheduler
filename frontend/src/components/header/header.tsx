@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -13,10 +12,10 @@ export default function Header() {
   const pathname = usePathname();
   const navClass = (href: string) =>
     cn(
-      "inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium transition-colors sm:px-3 hover:bg-black/5",
+      "inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-sky-50",
       (href === "/" ? pathname === href : pathname.startsWith(href))
-        ? "bg-ink text-white hover:bg-ink-soft"
-        : "text-slate-600",
+        ? "bg-[#0ea5e9] text-white hover:bg-[#0284c7]"
+        : "text-[#0c4a6e]",
     );
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,13 +39,12 @@ export default function Header() {
     }
   }, []);
   return (
-    <header className="relative w-full border-b border-black/5 bg-background">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full bg-[#f0f9ff]/90 px-4 py-3 backdrop-blur-lg sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#e0f2fe] bg-white/90 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(14,165,233,0.3)] sm:rounded-full sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-ink"
+          className="text-2xl font-bold tracking-tight text-[#0ea5e9]"
         >
-          <Image src="/icon.png" alt="" width={32} height={32} />
           RunAI
         </Link>
         <nav
@@ -94,7 +92,7 @@ export default function Header() {
               <button
                 type="button"
                 disabled={loggingOut}
-                className="absolute right-4 top-3 min-h-10 cursor-pointer rounded-lg px-3 text-xs sm:static text-slate-500 hover:bg-black/5 hover:text-slate-900 disabled:opacity-60"
+                className="absolute right-6 top-6 min-h-10 cursor-pointer rounded-full px-3 text-xs text-slate-500 hover:bg-sky-50 hover:text-[#0c4a6e] disabled:opacity-60 sm:static"
                 onClick={async () => {
                   setLoggingOut(true);
                   try {

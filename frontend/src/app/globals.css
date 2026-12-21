@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f4ef;
-  --foreground: #172c35;
+  --background: #f0f9ff;
+  --foreground: #0c4a6e;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --border: #e5e6df;
+  --surface-subtle: #f8fcff;
+  --border: #e0f2fe;
 
   --muted: #f3f4f6;
   --muted-foreground: #6b7280;
   --popover: #ffffff;
   --popover-foreground: #1f2937;
-  --ring: #f5896c;
-  --primary: #c64321;
+  --ring: #0ea5e9;
+  --primary: #0ea5e9;
   --primary-foreground: #ffffff;
   --input: #ffffff;
-  --secondary: #eeeee6;
-  --secondary-foreground: #172c35;
+  --secondary: #e0f2fe;
+  --secondary-foreground: #0c4a6e;
   --destructive: #b42336;
 }
 
@@ -63,7 +63,7 @@ h6 {
 }
 
 ::selection {
-  background: #ffd2bd;
+  background: #bae6fd;
 }
 
 :where(a, button, input, select, summary):focus-visible {
@@ -78,10 +78,10 @@ select {
 }
 
 @theme inline {
-  --color-ink: #172c35;
-  --color-ink-soft: #29434d;
-  --color-tangerine: #ff794f;
-  --color-citrus: #e5efab;
+  --color-ink: #0c4a6e;
+  --color-ink-soft: #075985;
+  --color-tangerine: #f97316;
+  --color-citrus: #bae6fd;
 }
 
 .dashboard-number {
@@ -94,7 +94,7 @@ select {
 .training-feature {
   background-image: radial-gradient(
     ellipse at 95% 5%,
-    #315764 0,
+    #0369a1 0,
     transparent 62%
   );
 }
